@@ -367,10 +367,7 @@ function main(argv = process.argv.slice(2)) {
 		...fs
 			.readdirSync(themeRoot, { withFileTypes: true })
 			.filter(
-				(entry) =>
-					entry.isDirectory() &&
-					(entry.name.startsWith('prc-') ||
-						entry.name === 'docspress')
+				(entry) => entry.isDirectory() && entry.name.startsWith('prc-')
 			)
 			.map((entry) => path.join(themeRoot, entry.name)),
 		path.join(REPO_ROOT, 'tests'),
